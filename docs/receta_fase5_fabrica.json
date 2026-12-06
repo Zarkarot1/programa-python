@@ -1,0 +1,297 @@
+{
+  "perfil": "../perfiles/lozano.json",
+  "estilo": {
+    "voz": "primera_singular"
+  },
+  "portada": {
+    "titulo": "Solución del problema 1: clasificación del compromiso de sesiones"
+  },
+  "referencias": {
+    "apa": {
+      "texto": "American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.). https://doi.org/10.1037/0000165-000",
+      "autores": [
+        "American Psychological Association"
+      ],
+      "anio": "2020"
+    },
+    "unad": {
+      "texto": "Universidad Nacional Abierta y a Distancia. (2023). *Instructivo para el uso de Normas APA 7a edición*. Vicerrectoría de Medios y Mediaciones Pedagógicas.",
+      "autores": [
+        "Universidad Nacional Abierta y a Distancia"
+      ],
+      "anio": "2023"
+    },
+    "guia": {
+      "texto": "Universidad Nacional Abierta y a Distancia. (2026). *Guía de aprendizaje - Fase 5 Evaluación Final POA* [Curso Fundamentos de Programación, 213022].",
+      "autores": [
+        "Universidad Nacional Abierta y a Distancia"
+      ],
+      "anio": "2026"
+    },
+    "anexo": {
+      "texto": "Universidad Nacional Abierta y a Distancia. (2026). *Anexo 4. Banco de problemas - Fase 5* [Curso Fundamentos de Programación, 213022].",
+      "autores": [
+        "Universidad Nacional Abierta y a Distancia"
+      ],
+      "anio": "2026"
+    },
+    "python": {
+      "texto": "Python Software Foundation. (2026). *Python* (Versión 3.14) [Software]. https://www.python.org/",
+      "autores": [
+        "Python Software Foundation"
+      ],
+      "anio": "2026"
+    },
+    "github": {
+      "texto": "GitHub, Inc. (2026). *Acerca de GitHub y Git*. GitHub Docs. https://docs.github.com/es/get-started/start-your-journey/about-github-and-git",
+      "autores": [
+        "GitHub, Inc."
+      ],
+      "anio": "2026"
+    },
+    "deitel": {
+      "texto": "Deitel, P., y Deitel, H. (2016). *Cómo programar en C/C++* (pp. 145-168). Pearson Educación. https://www-ebooks7-24-com.bibliotecavirtual.unad.edu.co/?il=16931&pg=145",
+      "autores": [
+        "Deitel",
+        "Deitel"
+      ],
+      "anio": "2016"
+    },
+    "ceballos": {
+      "texto": "Ceballos Sierra, F. J. (2015). *C/C++. Curso de programación* (4.ª ed.). Ra-Ma. https://elibro-net.bibliotecavirtual.unad.edu.co/es/ereader/unad/106454",
+      "autores": [
+        "Ceballos Sierra"
+      ],
+      "anio": "2015"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "titulo",
+      "texto": "Introducción",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La Fase 5 del curso Fundamentos de Programación cierra el proceso formativo con una evaluación individual en la que cada estudiante elige un problema del banco dispuesto por la universidad y lo resuelve en Python [[guia]]. Elegí el Problema 1 porque combina una matriz, una función de clasificación, estructuras de control y pruebas de casos límite, que son los aprendizajes que el curso evalúa [[anexo]]."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El problema pide clasificar el compromiso de las sesiones de una plataforma digital a partir de tres datos por fila: el identificador del cliente, la duración de la sesión en segundos y el número de clics. El programa debe mostrar un informe con el identificador y la clasificación final de cada sesión. En este documento explico la tabla de requerimientos, el diseño, el código, las pruebas y los enlaces de la entrega."
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Objetivos",
+      "nivel": 1
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Objetivo general",
+      "nivel": 2
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Resolver el Problema 1 del banco de la Fase 5 mediante un programa en Python que clasifique el compromiso de las sesiones, aplique validación de datos y genere un informe verificable."
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Objetivos específicos",
+      "nivel": 2
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Diseñar una función que aplique las reglas Alto, Medio y Bajo con los límites exactos del enunciado y que rechace los datos inválidos antes de clasificarlos."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Construir una matriz de al menos cinco sesiones, recorrerla con un ciclo y generar un informe con el identificador y la clasificación de cada fila."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Comprobar el comportamiento de la solución con pruebas automáticas y de escritorio que cubran los casos normales, los límites y los datos inválidos."
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Problema y requerimientos",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Una sesión es Alto cuando la duración supera 180 segundos y los clics superan 8. Es Bajo cuando la duración es menor que 60 segundos o los clics son menores que 3. En cualquier otro caso es Medio. Los operadores son estrictos: 180 segundos y 8 clics no alcanzan para Alto, y 60 segundos y 3 clics no alcanzan para Bajo."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La tabla 1 recoge los seis requerimientos con los que ordené el trabajo. El criterio de aceptación de los límites es el que más cuidé, porque allí se concentran los errores típicos de una clasificación."
+    },
+    {
+      "tipo": "tabla",
+      "numero": 1,
+      "titulo": "Requerimientos de la solución del Problema 1",
+      "encabezados": [
+        "ID",
+        "Requerimiento",
+        "Entrada o proceso",
+        "Criterio de aceptación"
+      ],
+      "filas": [
+        [
+          "R1",
+          "Crear la matriz de sesiones",
+          "Al menos cinco filas con identificador, duración y clics",
+          "La matriz contiene siete sesiones válidas"
+        ],
+        [
+          "R2",
+          "Clasificar una sesión",
+          "Duración y clics aplicados a la función de clasificación",
+          "Devuelve Alto, Medio o Bajo según las reglas"
+        ],
+        [
+          "R3",
+          "Validar los datos",
+          "Comprobar tres columnas, enteros no negativos y tipo de dato",
+          "Los datos inválidos lanzan ValueError"
+        ],
+        [
+          "R4",
+          "Generar el informe",
+          "Recorrer la matriz y clasificar cada fila",
+          "Aparecen todos los identificadores en orden"
+        ],
+        [
+          "R5",
+          "Mostrar el informe",
+          "Formatear la tabla con encabezado y totales",
+          "La salida es legible y muestra el resumen"
+        ],
+        [
+          "R6",
+          "Ejecutar el programa",
+          "Llamar a la función principal con la guarda __main__",
+          "El programa termina sin errores"
+        ]
+      ],
+      "nota": "La tabla resume los requerimientos que usé para organizar el desarrollo y las pruebas.",
+      "fuente": "Elaboración propia a partir de la guía de la Fase 5 [[guia]] y del anexo del banco de problemas [[anexo]].",
+      "anchos": [
+        1.2,
+        4.2,
+        4.8,
+        4.8
+      ]
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Diseño de la solución",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Separé la entrada, la lógica y la salida. La matriz queda en una constante; la clasificación vive en una función que recibe dos números; la validación comprueba la forma de cada fila; el recorrido construye una lista de pares; y el formateo arma la tabla final. Esa separación me permitió probar la clasificación sin depender de la impresión en consola y seguir el enfoque estructurado que recomiendan los textos del curso [[deitel]] [[ceballos]]."
+    },
+    {
+      "tipo": "codigo",
+      "texto": "INICIO\n  matriz <- [[1001, 240, 12], [1002, 180, 9], ...]\n  PARA cada fila EN matriz HACER\n    validar fila\n    SI duración > 180 Y clics > 8 ENTONCES\n      clasificación <- \"Alto\"\n    SINO SI duración < 60 O clics < 3 ENTONCES\n      clasificación <- \"Bajo\"\n    SINO\n      clasificación <- \"Medio\"\n    FIN SI\n    agregar (ID, clasificación) al informe\n  FIN PARA\n  mostrar informe\nFIN"
+    },
+    {
+      "tipo": "figura",
+      "numero": 1,
+      "titulo": "Diagrama de flujo de la clasificación de compromiso",
+      "ruta": "/mnt/DataS3/UNAD/materias/fundamentos-fase5/proyecto/docs/diagrama_flujo.png",
+      "nota": "El diagrama muestra la validación, las dos decisiones y el cierre del ciclo.",
+      "fuente": "Elaboración propia.",
+      "ancho": 11.5
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Desarrollo del código",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El programa tiene cinco funciones. clasificar_compromiso recibe la duración y los clics, rechaza valores negativos o de tipo incorrecto y aplica las tres reglas en orden. Primero comprueba Alto; si no se cumple, comprueba Bajo; y si tampoco, retorna Medio. El orden evita clasificaciones dobles y deja explícito el caso residual."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "validar_sesion revisa que la fila tenga tres datos y que el identificador sea entero; después delega la validación de los dos números en la función anterior. generar_informe recorre la matriz con un ciclo for y construye una lista de tuplas. formatear_informe arma la tabla, cuenta las clasificaciones y agrega el total. main es el punto de entrada y está protegido con la guarda __main__, de modo que el archivo se puede ejecutar o importar desde las pruebas [[python]]."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Además, dejé comentarios en primera persona dentro del código para explicar qué hago en cada paso: por qué uso los operadores estrictos, por qué valido antes de clasificar, cómo recorro la matriz y cómo armo el resumen. Esos comentarios son los que uso como apoyo en la sustentación."
+    },
+    {
+      "tipo": "codigo",
+      "texto": "def clasificar_compromiso(duracion: int, clics: int) -> str:\n    if duracion < 0 or clics < 0:\n        raise ValueError(\"La duración y los clics no pueden ser negativos.\")\n    if duracion > 180 and clics > 8:\n        return \"Alto\"\n    if duracion < 60 or clics < 3:\n        return \"Bajo\"\n    return \"Medio\""
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Pruebas y resultados",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Escribí ocho pruebas con unittest y una tabla de pruebas de escritorio. Los casos incluyen los tres resultados, los límites exactos y los datos inválidos. La tabla 2 resume los casos de escritorio y el resultado que obtuve al ejecutarlos."
+    },
+    {
+      "tipo": "lista",
+      "numerada": true,
+      "items": [
+        "Caso 1: 240 segundos y 12 clics. Condición: 240 > 180 y 12 > 8. Resultado: Alto.",
+        "Caso 2: 180 segundos y 9 clics. Condición: 180 no es mayor que 180. Resultado: Medio.",
+        "Caso 3: 181 segundos y 8 clics. Condición: 8 no es mayor que 8. Resultado: Medio.",
+        "Caso 4: 59 segundos y 10 clics. Condición: 59 < 60. Resultado: Bajo.",
+        "Caso 5: 200 segundos y 2 clics. Condición: 2 < 3. Resultado: Bajo.",
+        "Caso 6: 60 segundos y 3 clics. Condición: límites inferiores exactos. Resultado: Medio.",
+        "Caso 7: 300 segundos y 20 clics. Condición: 300 > 180 y 20 > 8. Resultado: Alto.",
+        "Caso 8: duración -1 y 5 clics. Condición: dato negativo. Resultado: ValueError."
+      ]
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "Al ejecutar el programa con la matriz de siete sesiones, el informe muestra dos sesiones Altas, dos Bajas y tres Medias. La salida incluye el identificador, la clasificación y el total. Las pruebas automáticas también pasan: el comando python3 -m unittest discover -s pruebas -v reporta ocho pruebas correctas."
+    },
+    {
+      "tipo": "codigo",
+      "texto": "INFORME DE COMPROMISO DE SESIONES\n========================================\nID del cliente     Clasificación\n----------------------------------------\n1001                        Alto\n1002                       Medio\n1003                       Medio\n1004                        Bajo\n1005                        Bajo\n1006                       Medio\n1007                        Alto\n----------------------------------------\nTotal de sesiones: 7 | Alto: 2, Bajo: 2, Medio: 3"
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Enlaces de la entrega",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El código fuente y las pruebas están publicados en el repositorio público de GitHub: https://github.com/Zarkarot1/programa-python. Allí se puede revisar el archivo solucion_problema_1.py, el README y la carpeta de pruebas [[github]]."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El video de sustentación se publicará en YouTube con el título «Sustentación Fase 5 – Rubén Dario Lozano Contreras». El enlace se incorporará en este informe antes de la entrega final."
+    },
+    {
+      "tipo": "titulo",
+      "texto": "Conclusiones",
+      "nivel": 1
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "La solución cumple el problema porque respeta los límites exactos, valida los datos y separa la clasificación de la presentación. Las pruebas de escritorio y las ocho pruebas automáticas confirman los casos normales, los límites y los errores. El resultado es un programa corto, legible y verificable."
+    },
+    {
+      "tipo": "parrafo",
+      "texto": "El ejercicio me dejó una lección concreta: en una regla con desigualdades estrictas, el caso de frontera no se adivina; se prueba. Ese hábito de probar antes de dar por terminado un programa es el que me llevo de la Fase 5."
+    }
+  ],
+  "apendices": [
+    {
+      "letra": "A",
+      "titulo": "Código fuente completo",
+      "nuevo": true,
+      "cuerpo": [
+        {
+          "tipo": "codigo",
+          "texto": "\"\"\"Fase 5 - Evaluación Final POA (Fundamentos de Programación, 213022).\n\nProblema 1: clasificación del compromiso de las sesiones de una plataforma\ndigital a partir de su duración y su número de clics.\n\nFormato de cada fila de la matriz:\n    [ID del cliente, duración de la sesión (segundos), número de clics]\n\nReglas:\n    Alto  -> duración > 180 s  y  clics > 8\n    Bajo  -> duración < 60 s   o  clics < 3\n    Medio -> cualquier otro caso\n\nYo elegí este problema porque me permite mostrar, en un solo programa, una\nmatriz, una función de clasificación, condicionales, un ciclo, validación de\ndatos y pruebas de casos límite. Esas son las estructuras que el curso evalúa\nen la Fase 5.\n\nMi idea central fue separar tres responsabilidades: la entrada (la matriz), la\nlógica (la función que clasifica) y la salida (el informe). Así puedo probar la\nclasificación sin depender de la impresión en consola.\n\nAutor: Rubén Dario Lozano Contreras\nGrupo: 213022_974\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Sequence\n\n# Yo fijé estos cuatro umbrales como constantes para no repetir números\n# \"mágicos\" dentro de las funciones. Si el enunciado cambiara, solo tendría\n# que modificar estas líneas y no toda la lógica.\nDURACION_ALTA = 180\nCLICS_ALTOS = 8\nDURACION_BAJA = 60\nCLICS_BAJOS = 3\n\n# Armé esta matriz con siete sesiones, aunque el problema solo exige cinco.\n# Elegí estos datos a propósito para tener casos normales y casos de frontera:\n# los límites exactos son los que suelen fallar cuando se usan >= o <= por\n# error. Cada comentario de la derecha explica el resultado que espero.\nMATRIZ_SESIONES: list[list[int]] = [\n    [1001, 240, 12],   # Alto: 240 > 180 y 12 > 8\n    [1002, 180, 9],    # Medio: 180 no es estrictamente mayor que 180\n    [1003, 181, 8],    # Medio: 8 no es estrictamente mayor que 8\n    [1004, 59, 10],    # Bajo: 59 es menor que 60\n    [1005, 200, 2],    # Bajo: 2 es menor que 3\n    [1006, 60, 3],     # Medio: justo en los límites inferiores\n    [1007, 300, 20],   # Alto: 300 > 180 y 20 > 8\n]\n\n\ndef clasificar_compromiso(duracion: int, clics: int) -> str:\n    \"\"\"Clasifico una sesión como 'Alto', 'Medio' o 'Bajo'.\n\n    Yo recibo los dos datos que definen el compromiso y aplico las reglas en\n    este orden: primero busco el caso Alto, después el Bajo y, si no cumple\n    ninguno, devuelvo Medio. También rechazo los datos que no sean enteros no\n    negativos, porque una duración o unos clics negativos no tienen sentido.\n    \"\"\"\n    # Primero valido el tipo y el signo de la duración. Uso isinstance y no\n    # comparo directamente, para que un texto o un decimal no se cuele.\n    if isinstance(duracion, bool) or not isinstance(duracion, int):\n        raise ValueError(\"La duración debe ser un número entero.\")\n    # Hago lo mismo con los clics: deben ser un entero, no un booleano ni un\n    # número con decimales.\n    if isinstance(clics, bool) or not isinstance(clics, int):\n        raise ValueError(\"El número de clics debe ser un número entero.\")\n    # Si alguno es negativo, detengo el proceso antes de clasificar.\n    if duracion < 0 or clics < 0:\n        raise ValueError(\"La duración y los clics no pueden ser negativos.\")\n\n    # Caso Alto: se tienen que cumplir las dos condiciones al mismo tiempo.\n    # Por eso uso \"and\" y los operadores estrictos \">\".\n    if duracion > DURACION_ALTA and clics > CLICS_ALTOS:\n        return \"Alto\"\n\n    # Caso Bajo: basta con que se cumpla una de las dos condiciones. Por eso\n    # uso \"or\" y los operadores estrictos \"<\".\n    if duracion < DURACION_BAJA or clics < CLICS_BAJOS:\n        return \"Bajo\"\n\n    # Si llegué hasta aquí, no fue Alto ni Bajo: por definición, es Medio.\n    # Este \"return\" también cubre los límites exactos 180/8 y 60/3.\n    return \"Medio\"\n\n\ndef validar_sesion(sesion: Sequence[int]) -> tuple[int, int, int]:\n    \"\"\"Valido una fila de la matriz y la devuelvo como una tupla de tres datos.\n\n    Yo separé esta validación de la clasificación porque una fila puede tener\n    un error de forma (por ejemplo, dos columnas en lugar de tres) y quiero un\n    mensaje distinto para ese caso.\n    \"\"\"\n    # Compruebo que la fila tenga exactamente los tres datos del enunciado.\n    if len(sesion) != 3:\n        raise ValueError(\n            f\"La sesión debe tener 3 datos [ID, duración, clics]: {sesion!r}\")\n\n    # Desempaqueto la fila en tres variables con nombres claros. Así el resto\n    # de la función se lee como una frase.\n    identificador, duracion, clics = sesion\n\n    # El ID del cliente también debe ser un entero; no acepto texto ni booleanos.\n    if isinstance(identificador, bool) or not isinstance(identificador, int):\n        raise ValueError(f\"El ID del cliente debe ser entero: {identificador!r}\")\n\n    # Reutilizo la función de clasificación para validar duración y clics.\n    # Si esos dos datos son inválidos, esta llamada lanza el ValueError.\n    clasificar_compromiso(duracion, clics)\n\n    # Si llegué hasta aquí, la fila es válida: la devuelvo ya normalizada.\n    return identificador, duracion, clics\n\n\ndef generar_informe(sesiones: Iterable[Sequence[int]]) -> list[tuple[int, str]]:\n    \"\"\"Recorro la matriz y devuelvo una lista de pares (ID, clasificación).\n\n    Yo uso esta función como puente entre la matriz y la presentación: aquí no\n    imprimo nada, solo construyo los datos que después se formatean.\n    \"\"\"\n    # Creo una lista vacía donde voy a guardar cada resultado.\n    informe: list[tuple[int, str]] = []\n\n    # Recorro la matriz fila por fila con un ciclo for.\n    for sesion in sesiones:\n        # Valido la fila y obtengo sus tres datos ya separados.\n        identificador, duracion, clics = validar_sesion(sesion)\n\n        # Clasifico la sesión con la función que contiene las reglas y guardo\n        # el par (ID, clasificación) dentro de la lista.\n        informe.append((identificador, clasificar_compromiso(duracion, clics)))\n\n    # Devuelvo la lista completa para que otra función la pueda formatear.\n    return informe\n\n\ndef formatear_informe(informe: list[tuple[int, str]]) -> str:\n    \"\"\"Convierto la lista de resultados en el texto tabulado del informe.\n\n    Yo dejé aquí todo lo relacionado con la presentación: encabezados, líneas\n    separadoras, filas y resumen final. Así la lógica de clasificación queda\n    libre de detalles de formato.\n    \"\"\"\n    # Empiezo con el título, una línea de iguales y los encabezados de la tabla.\n    lineas = [\n        \"INFORME DE COMPROMISO DE SESIONES\",\n        \"=\" * 40,\n        f\"{'ID del cliente':<16}{'Clasificación':>16}\",\n        \"-\" * 40,\n    ]\n\n    # Recorro los pares (ID, clasificación) y agrego una línea por cada sesión.\n    for identificador, clasificacion in informe:\n        lineas.append(f\"{identificador:<16}{clasificacion:>16}\")\n\n    # Cierro la tabla con otra línea separadora.\n    lineas.append(\"-\" * 40)\n\n    # Cuento cuántas sesiones hay de cada clasificación. Uso un diccionario\n    # porque no sé de antemano cuántas claves distintas van a aparecer.\n    conteo: dict[str, int] = {}\n    for _, clasificacion in informe:\n        conteo[clasificacion] = conteo.get(clasificacion, 0) + 1\n\n    # Armo el resumen en orden alfabético para que la salida sea estable.\n    resumen = \", \".join(\n        f\"{clave}: {valor}\" for clave, valor in sorted(conteo.items()))\n    lineas.append(f\"Total de sesiones: {len(informe)} | {resumen}\")\n\n    # Uno todas las líneas con saltos de línea y devuelvo el texto final.\n    return \"\\n\".join(lineas)\n\n\ndef main() -> None:\n    \"\"\"Punto de entrada: genero el informe de la matriz y lo imprimo.\"\"\"\n    # Genero la lista de resultados a partir de la matriz que definí arriba.\n    informe = generar_informe(MATRIZ_SESIONES)\n\n    # Formateo esos resultados y los muestro en la consola.\n    print(formatear_informe(informe))\n\n\n# Esta guarda hace que el programa se ejecute solo cuando lo llamo directamente\n# y no cuando otro archivo lo importa (por ejemplo, desde las pruebas).\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      ]
+    }
+  ]
+}
